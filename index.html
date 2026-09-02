@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetricsHour | Open Source Financial Intelligence</title>
+  <style>
+    :root {
+      --bg-color: #0d1117;
+      --card-bg: #161b22;
+      --border-color: #30363d;
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+      --primary-color: #58a6ff;
+      --accent-color: #2ea44f;
+      --accent-glow: rgba(88, 166, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    header {
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #a5c3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-align: left;
+      transition: all 0.2s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 20px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card:hover .card-link {
+      text-decoration: underline;
+    }
+
+    footer {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+      width: 100%;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #21262d;
+      border-color: #8b949e;
+    }
+
+    .visit-main {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .visit-main:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MetricsHour</h1>
+      <p class="subtitle">Global markets, trade, and macrointelligence. Building production-grade extraction engines and open-source data analytics.</p>
+    </header>
+
+    <div class="grid">
+      <a href="https://metricshour.github.io/edgar-geo-revenue/" class="card">
+        <div>
+          <div class="card-title">🌎 edgar-geo-revenue</div>
+          <p class="card-desc">Extract geographic and regional revenue breakdowns from SEC EDGAR 10-K disclosures. Pure Python, zero-dependencies, production-audited.</p>
+        </div>
+        <div class="card-link">View Documentation &rarr;</div>
+      </a>
+
+      <a href="https://github.com/Metricshour/awesome-quant" class="card">
+        <div>
+          <div class="card-title">📊 awesome-quant</div>
+          <p class="card-desc">A curated list of insanely awesome libraries, packages, and resources for quantitative finance, backtesting, and market modeling.</p>
+        </div>
+        <div class="card-link">View Repository &rarr;</div>
+      </a>
+    </div>
+
+    <footer>
+      <p>Powered by <a href="https://metricshour.com" class="visit-main">MetricsHour.com</a> &middot; &copy; 2026 MetricsHour. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
