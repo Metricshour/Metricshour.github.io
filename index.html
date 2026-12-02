@@ -420,7 +420,7 @@
         <a href="#quant">Quant starters</a>
         <a href="#recipes">Recipes</a>
         <a href="#lists">More lists</a>
-        <a href="https://metricshour.com/">metricshour.com</a>
+        metricshour.com
       </div>
     </nav>
 
@@ -428,7 +428,7 @@
       <h1>Open resources for markets, filings &amp; quant work</h1>
       <p class="lede">
         MetricsHour builds live market and macro tools on
-        <a href="https://metricshour.com/">metricshour.com</a>.
+        metricshour.com.
         This page is the open side: documentation, hosted catalogues, and
         practical starting points you can keep open while you work —
         denser than a splash page, useful without needing package registries.
@@ -436,7 +436,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="https://metricshour.github.io/awesome-quant/">Browse awesome-quant →</a>
         <a class="btn" href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue docs</a>
-        <a class="btn" href="https://metricshour.com/calendar">Macro calendar</a>
+        Macro calendar
         <a class="btn" href="https://github.com/Metricshour">GitHub org</a>
       </div>
     </header>
@@ -450,7 +450,7 @@
           <p>Pull disclosed region / country revenue lines without re-scraping EDGAR HTML yourself.</p>
           <ol class="steps">
             <li>Read the <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue docs</a></li>
-            <li>Browse the live hub on <a href="https://metricshour.com/research/datasets/geo-revenue/">metricshour.com</a></li>
+            <li>Browse the live hub on metricshour.com</li>
             <li>Optional: install from <a href="https://github.com/Metricshour/edgar-geo-revenue">GitHub</a>, <a href="https://www.npmjs.com/package/edgar-geo-revenue">npm</a>, or <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker</a>, then call <code class="inline-code">fetch_geo_revenue</code></li>
           </ol>
         </article>
@@ -458,8 +458,8 @@
           <h3>2. Macro releases &amp; country context</h3>
           <p>What prints when, and the country panel behind it.</p>
           <ol class="steps">
-            <li>Open the <a href="https://metricshour.com/calendar">macro calendar</a></li>
-            <li>Drill into a country on <a href="https://metricshour.com/countries/">/countries/</a></li>
+            <li>Open the macro calendar</li>
+            <li>Drill into a country on /countries/</li>
             <li>For research stacks, skim <a href="#quant">quant starters</a> (data + calendars)</li>
           </ol>
         </article>
@@ -476,7 +476,7 @@
           <h3>4. Institutional ownership (13F)</h3>
           <p>Who held what last quarter — Smart Money tracker on the main site.</p>
           <ol class="steps">
-            <li>Open <a href="https://metricshour.com/smart-money">/smart-money</a></li>
+            <li>Open /smart-money</li>
             <li>Cross-check a name against recent filings</li>
             <li>Pair with geo-revenue for the same ticker when you care about regional mix</li>
           </ol>
@@ -509,7 +509,7 @@
           </div>
         </li>
         <li>
-          <div class="res-name"><a href="https://metricshour.com/research/datasets/geo-revenue/">Geographic revenue research hub</a> <span class="tag">live</span></div>
+          <div class="res-name">Geographic revenue research hub <span class="tag">live</span></div>
           <div class="res-desc">
             Interactive directory of company-year geographic breakdowns on metricshour.com —
             useful even if you never install the package.
@@ -534,7 +534,7 @@
           <div class="res-desc">Stocks, FX, crypto, commodities, and daily market briefings.</div>
         </li>
         <li>
-          <div class="res-name"><a href="https://metricshour.com/calendar">Macro calendar</a></div>
+          <div class="res-name"><a href="https://metricshour.com/calendar/">Macro calendar</a></div>
           <div class="res-desc">Scheduled releases, actuals, and country-linked macro events.</div>
         </li>
         <li>
@@ -546,7 +546,7 @@
           <div class="res-desc">Company geographic / segment revenue from SEC EDGAR, browsable by ticker and year.</div>
         </li>
         <li>
-          <div class="res-name"><a href="https://metricshour.com/smart-money">Smart Money</a></div>
+          <div class="res-name">Smart Money</div>
           <div class="res-desc">13F-HR based institutional holdings tracker.</div>
         </li>
       </ul>
@@ -585,7 +585,7 @@
         </li>
         <li>
           <div class="res-name">Calendars &amp; sessions</div>
-          <div class="res-desc">awesome-quant → Calendars &amp; Market Hours, plus MetricsHour’s <a href="https://metricshour.com/calendar">macro calendar</a> for release timing.</div>
+          <div class="res-desc">awesome-quant → Calendars &amp; Market Hours, plus MetricsHour’s macro calendar for release timing.</div>
         </li>
         <li>
           <div class="res-name">SEC / filings adjacent</div>
@@ -608,7 +608,7 @@
           <a href="https://www.npmjs.com/package/edgar-geo-revenue">npm</a>,
           or <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker</a>).</p>
         <ol>
-          <li>Open <a href="https://metricshour.com/research/datasets/geo-revenue/">geo-revenue hub</a> and find AAPL.</li>
+          <li>Open geo-revenue hub and find AAPL.</li>
           <li>Or in Python, after <code class="inline-code">set_user_agent</code> with a real contact:</li>
         </ol>
         <pre class="snippet">from edgar_geo_revenue import set_user_agent, fetch_geo_revenue
@@ -621,8 +621,8 @@ rows = fetch_geo_revenue("AAPL")
       <article class="recipe">
         <h3>“What macro prints this week for a country I care about?”</h3>
         <ol>
-          <li>Go to <a href="https://metricshour.com/calendar">/calendar</a> and filter by country or event type.</li>
-          <li>Open the matching <a href="https://metricshour.com/countries/">country page</a> for the indicator backdrop.</li>
+          <li>Go to /calendar and filter by country or event type.</li>
+          <li>Open the matching country page for the indicator backdrop.</li>
         </ol>
       </article>
 
@@ -678,7 +678,7 @@ rows = fetch_geo_revenue("AAPL")
 
     <footer>
       <div class="row">
-        <a href="https://metricshour.com/">metricshour.com</a>
+        metricshour.com
         <a href="https://github.com/Metricshour">GitHub</a>
         <a href="https://metricshour.github.io/awesome-quant/">awesome-quant</a>
         <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue</a>
