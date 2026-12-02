@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MetricsHour | Open Source Financial Intelligence</title>
+  <title>MetricsHour Open Resources — Quant, SEC EDGAR, Macro</title>
+  <meta name="description" content="Practical open resources from MetricsHour: SEC EDGAR geographic revenue tooling, a hosted awesome-quant catalogue, macro calendars, country indicators, and curated quant starting points.">
+  <link rel="canonical" href="https://metricshour.github.io/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,209 +36,653 @@
         ]
       },
       {
+        "@type": "WebSite",
+        "@id": "https://metricshour.github.io/#website",
+        "name": "MetricsHour Open Resources",
+        "url": "https://metricshour.github.io/",
+        "publisher": { "@id": "https://metricshour.com/#organization" }
+      },
+      {
         "@type": "SoftwareSourceCode",
-        "@id": "https://metricshour.github.io/#software",
+        "@id": "https://metricshour.github.io/#edgar-geo-revenue",
         "name": "edgar-geo-revenue",
         "description": "Extract geographic and regional revenue breakdowns from SEC EDGAR 10-K disclosures. Pure Python, zero-dependencies, production-audited.",
-        "url": "https://metricshour.github.io/",
+        "url": "https://metricshour.github.io/edgar-geo-revenue/",
         "codeRepository": "https://github.com/Metricshour/edgar-geo-revenue",
         "programmingLanguage": "Python",
-        "runtimePlatform": "Python",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
-        "author": {
-          "@id": "https://metricshour.com/#organization"
-        }
+        "author": { "@id": "https://metricshour.com/#organization" }
       }
     ]
   }
   </script>
   <style>
     :root {
-      --bg-color: #0d1117;
-      --card-bg: #161b22;
-      --border-color: #30363d;
-      --text-main: #f0f6fc;
-      --text-muted: #8b949e;
-      --primary-color: #58a6ff;
-      --accent-color: #2ea44f;
-      --accent-glow: rgba(88, 166, 255, 0.15);
+      --bg: #0d1117;
+      --bg-elev: #161b22;
+      --bg-soft: #1c2128;
+      --border: #30363d;
+      --border-soft: #21262d;
+      --text: #f0f6fc;
+      --muted: #8b949e;
+      --link: #58a6ff;
+      --accent: #3fb950;
+      --warn: #d29922;
+      --chip: #21262d;
+      --glow: rgba(88, 166, 255, 0.12);
+      --max: 920px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
+      padding: 0 1rem 4rem;
     }
 
-    .container {
-      max-width: 800px;
-      width: 100%;
-      text-align: center;
-    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    header {
-      margin-bottom: 3rem;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(135deg, #ffffff 0%, #a5c3ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      max-width: 600px;
+    .wrap {
+      max-width: var(--max);
       margin: 0 auto;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    @media (min-width: 600px) {
-      .grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.75rem;
-      text-align: left;
-      transition: all 0.2s ease-in-out;
+    /* top nav */
+    .topnav {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
       justify-content: space-between;
-      text-decoration: none;
-      color: inherit;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 2rem;
+      position: sticky;
+      top: 0;
+      background: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 10;
     }
 
-    .card:hover {
-      border-color: var(--primary-color);
-      box-shadow: 0 0 20px var(--accent-glow);
-      transform: translateY(-2px);
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      font-size: 1.05rem;
     }
+    .brand:hover { text-decoration: none; color: var(--link); }
 
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--primary-color);
-      margin-bottom: 0.75rem;
+    .topnav-links {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .card-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .card-link {
+      flex-wrap: wrap;
+      gap: 0.85rem 1.1rem;
       font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-color);
+    }
+    .topnav-links a { color: var(--muted); }
+    .topnav-links a:hover { color: var(--link); }
+
+    /* hero */
+    header.hero {
+      padding: 1.5rem 0 2.25rem;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #ffffff 0%, #a5c3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 42rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cta-row {
       display: flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-
-    .card:hover .card-link {
-      text-decoration: underline;
-    }
-
-    footer {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-color);
-      padding-top: 2rem;
-      width: 100%;
-      margin-top: 2rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
     }
 
     .btn {
-      display: inline-block;
-      background-color: var(--card-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 0.6rem 1.2rem;
-      border-radius: 6px;
-      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
       font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-
-    .btn:hover {
-      background-color: #21262d;
-      border-color: #8b949e;
-    }
-
-    .visit-main {
-      color: var(--primary-color);
-      text-decoration: none;
       font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover {
+      border-color: var(--link);
+      background: var(--bg-soft);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: #1f6feb;
+      border-color: #1f6feb;
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #388bfd;
+      border-color: #388bfd;
     }
 
-    .visit-main:hover {
-      text-decoration: underline;
+    /* sections */
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0.6rem 0 1rem;
+      max-width: 40rem;
+    }
+
+    /* path cards */
+    .paths {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    @media (min-width: 640px) {
+      .paths { grid-template-columns: 1fr 1fr; }
+    }
+
+    .path {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .path:hover {
+      border-color: var(--link);
+      box-shadow: 0 0 0 1px var(--glow);
+    }
+    .path h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+    .path p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.7rem;
+    }
+    .path .steps {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .path .steps li {
+      padding: 0.2rem 0 0.2rem 1.1rem;
+      position: relative;
+    }
+    .path .steps li::before {
+      content: counter(step);
+      counter-increment: step;
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .path .steps { counter-reset: step; }
+
+    /* resource lists */
+    .res-list {
+      list-style: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+    .res-list li {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem 1rem;
+      padding: 0.95rem 1.15rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .res-list li:first-child { border-top: none; }
+    @media (min-width: 700px) {
+      .res-list li {
+        grid-template-columns: minmax(10rem, 15rem) 1fr;
+        align-items: baseline;
+      }
+    }
+    .res-name {
+      font-weight: 600;
+      color: var(--link);
+      font-size: 0.95rem;
+    }
+    .res-name .tag {
+      display: inline-block;
+      margin-left: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--chip);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.05rem 0.45rem;
+      vertical-align: middle;
+    }
+    .res-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .res-desc a { font-weight: 500; }
+
+    /* chips / quick filters visual */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--chip);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+    }
+
+    /* recipe blocks */
+    .recipe {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 0.85rem;
+    }
+    .recipe h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .recipe p, .recipe ol {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .recipe ol {
+      margin: 0.4rem 0 0.5rem 1.2rem;
+    }
+    .recipe code, .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 4px;
+      padding: 0.05rem 0.35rem;
+      color: #e6edf3;
+    }
+    pre.snippet {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #e6edf3;
+      margin-top: 0.6rem;
+    }
+
+    /* two-col related */
+    .cols {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 700px) {
+      .cols { grid-template-columns: 1fr 1fr; }
+    }
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .panel h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.55rem;
+      color: var(--text);
+    }
+    .panel ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .panel li {
+      padding: 0.3rem 0;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted);
+    }
+    .panel li:first-child { border-top: none; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin-bottom: 0.75rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>MetricsHour</h1>
-      <p class="subtitle">Global markets, trade, and macrointelligence. Building production-grade extraction engines and open-source data analytics.</p>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Section navigation">
+      <a class="brand" href="https://metricshour.github.io/">MetricsHour</a>
+      <div class="topnav-links">
+        <a href="#start">Start here</a>
+        <a href="#open">Open tools</a>
+        <a href="#live">Live site</a>
+        <a href="#quant">Quant starters</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#lists">More lists</a>
+        <a href="https://metricshour.com/">metricshour.com</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Open resources for markets, filings &amp; quant work</h1>
+      <p class="lede">
+        MetricsHour builds live market and macro tools on
+        <a href="https://metricshour.com/">metricshour.com</a>.
+        This page is the open side: documentation, hosted catalogues, and
+        practical starting points you can keep open while you work —
+        denser than a splash page, useful without needing package registries.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://metricshour.github.io/awesome-quant/">Browse awesome-quant →</a>
+        <a class="btn" href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue docs</a>
+        <a class="btn" href="https://metricshour.com/calendar">Macro calendar</a>
+        <a class="btn" href="https://github.com/Metricshour">GitHub org</a>
+      </div>
     </header>
 
-    <div class="grid">
-      <a href="https://metricshour.github.io/edgar-geo-revenue/" class="card">
-        <div>
-          <div class="card-title">🌎 edgar-geo-revenue</div>
-          <p class="card-desc">Extract geographic and regional revenue breakdowns from SEC EDGAR 10-K disclosures. Pure Python, zero-dependencies, production-audited.</p>
-        </div>
-        <div class="card-link">View Documentation &rarr;</div>
-      </a>
+    <section id="start">
+      <h2>Start here</h2>
+      <p class="section-intro">Four common jobs. Each path points at something you can open in the next minute.</p>
+      <div class="paths">
+        <article class="path">
+          <h3>1. Company geographic revenue from 10-Ks</h3>
+          <p>Pull disclosed region / country revenue lines without re-scraping EDGAR HTML yourself.</p>
+          <ol class="steps">
+            <li>Read the <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue docs</a></li>
+            <li>Browse the live hub on <a href="https://metricshour.com/research/datasets/geo-revenue/">metricshour.com</a></li>
+            <li>Optional: install from <a href="https://github.com/Metricshour/edgar-geo-revenue">GitHub</a> and call <code class="inline-code">fetch_geo_revenue</code></li>
+          </ol>
+        </article>
+        <article class="path">
+          <h3>2. Macro releases &amp; country context</h3>
+          <p>What prints when, and the country panel behind it.</p>
+          <ol class="steps">
+            <li>Open the <a href="https://metricshour.com/calendar">macro calendar</a></li>
+            <li>Drill into a country on <a href="https://metricshour.com/countries/">/countries/</a></li>
+            <li>For research stacks, skim <a href="#quant">quant starters</a> (data + calendars)</li>
+          </ol>
+        </article>
+        <article class="path">
+          <h3>3. Pick libraries for a quant stack</h3>
+          <p>Filterable catalogue — same spirit as Wilson Freitas’s awesome-quant, hosted here.</p>
+          <ol class="steps">
+            <li>Open <a href="https://metricshour.github.io/awesome-quant/">metricshour.github.io/awesome-quant</a></li>
+            <li>Filter by language or topic (backtesting, market data, risk…)</li>
+            <li>Compare with our shortlist below before you commit</li>
+          </ol>
+        </article>
+        <article class="path">
+          <h3>4. Institutional ownership (13F)</h3>
+          <p>Who held what last quarter — Smart Money tracker on the main site.</p>
+          <ol class="steps">
+            <li>Open <a href="https://metricshour.com/smart-money">/smart-money</a></li>
+            <li>Cross-check a name against recent filings</li>
+            <li>Pair with geo-revenue for the same ticker when you care about regional mix</li>
+          </ol>
+        </article>
+      </div>
+    </section>
 
-      <a href="https://github.com/Metricshour/awesome-quant" class="card">
-        <div>
-          <div class="card-title">📊 awesome-quant</div>
-          <p class="card-desc">A curated list of insanely awesome libraries, packages, and resources for quantitative finance, backtesting, and market modeling.</p>
+    <section id="open">
+      <h2>Open tools &amp; docs</h2>
+      <p class="section-intro">Things you can use or fork without waiting on a private API.</p>
+      <ul class="res-list">
+        <li>
+          <div class="res-name"><a href="https://metricshour.github.io/awesome-quant/">awesome-quant (hosted)</a> <span class="tag">catalogue</span></div>
+          <div class="res-desc">
+            Filterable curated list of quant libraries and resources (Python, R, Julia, Rust, …).
+            Community list maintained by <a href="https://github.com/wilsonfreitas">Wilson Freitas</a>;
+            MetricsHour hosts this mirror. Source:
+            <a href="https://github.com/Metricshour/awesome-quant">Metricshour/awesome-quant</a>.
+          </div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue</a> <span class="tag">Python · MIT</span></div>
+          <div class="res-desc">
+            Extract geographic and segment revenue from SEC 10-K disclosures.
+            Docs, examples, and the library live under
+            <a href="https://github.com/Metricshour/edgar-geo-revenue">Metricshour/edgar-geo-revenue</a>.
+          </div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/research/datasets/geo-revenue/">Geographic revenue research hub</a> <span class="tag">live</span></div>
+          <div class="res-desc">
+            Interactive directory of company-year geographic breakdowns on metricshour.com —
+            useful even if you never install the package.
+          </div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://github.com/Metricshour">MetricsHour on GitHub</a> <span class="tag">org</span></div>
+          <div class="res-desc">
+            Org home for edgar-geo-revenue, awesome-quant, and related awesome-* lists
+            (SEC filings, financial data APIs, systematic trading).
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="live">
+      <h2>Live on metricshour.com</h2>
+      <p class="section-intro">Production surfaces — open these when you need the data in context, not just a library.</p>
+      <ul class="res-list">
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/">Markets home</a></div>
+          <div class="res-desc">Stocks, FX, crypto, commodities, and daily market briefings.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/calendar">Macro calendar</a></div>
+          <div class="res-desc">Scheduled releases, actuals, and country-linked macro events.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/countries/">Countries</a></div>
+          <div class="res-desc">Country pages with indicators, context, and links into related market data.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/research/datasets/geo-revenue/">Geo-revenue datasets</a></div>
+          <div class="res-desc">Company geographic / segment revenue from SEC EDGAR, browsable by ticker and year.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://metricshour.com/smart-money">Smart Money</a></div>
+          <div class="res-desc">13F-HR based institutional holdings tracker.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="quant">
+      <h2>Quant starters (shortlist)</h2>
+      <p class="section-intro">
+        A tiny opinionated cut of the full catalogue. Use this to orient; use
+        <a href="https://metricshour.github.io/awesome-quant/">awesome-quant</a> to explore depth.
+      </p>
+      <div class="chips" aria-label="Topics covered">
+        <span class="chip">data structures</span>
+        <span class="chip">market data</span>
+        <span class="chip">backtesting</span>
+        <span class="chip">risk / portfolio</span>
+        <span class="chip">calendars</span>
+        <span class="chip">filings</span>
+      </div>
+      <ul class="res-list">
+        <li>
+          <div class="res-name">pandas · polars · numpy</div>
+          <div class="res-desc">Default tabular / numerical layer for most research notebooks. Full section in awesome-quant → Numerical Libraries.</div>
+        </li>
+        <li>
+          <div class="res-name">Market data clients</div>
+          <div class="res-desc">Start from awesome-quant → Market Data &amp; Data Sources. Pair with MetricsHour live pages when you want curated country / calendar context instead of raw feeds.</div>
+        </li>
+        <li>
+          <div class="res-name">Backtesting</div>
+          <div class="res-desc">Compare engines in awesome-quant → Trading &amp; Backtesting. Prefer tools that document look-ahead controls and cost models before you trust a Sharpe.</div>
+        </li>
+        <li>
+          <div class="res-name">Portfolio &amp; risk</div>
+          <div class="res-desc">awesome-quant → Portfolio Optimization &amp; Risk Analysis. Useful next to country exposure from geo-revenue when you care about geographic concentration.</div>
+        </li>
+        <li>
+          <div class="res-name">Calendars &amp; sessions</div>
+          <div class="res-desc">awesome-quant → Calendars &amp; Market Hours, plus MetricsHour’s <a href="https://metricshour.com/calendar">macro calendar</a> for release timing.</div>
+        </li>
+        <li>
+          <div class="res-name">SEC / filings adjacent</div>
+          <div class="res-desc">
+            <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue</a> for geographic notes;
+            <a href="https://github.com/Metricshour/awesome-sec-filings">awesome-sec-filings</a> for broader filing tooling.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="recipes">
+      <h2>Recipes</h2>
+      <p class="section-intro">Minimal sequences that answer a concrete question.</p>
+
+      <article class="recipe">
+        <h3>Apple’s disclosed geographic mix (latest 10-K)</h3>
+        <p>Use the research hub first; drop to the library when you want it in a script.</p>
+        <ol>
+          <li>Open <a href="https://metricshour.com/research/datasets/geo-revenue/">geo-revenue hub</a> and find AAPL.</li>
+          <li>Or in Python, after <code class="inline-code">set_user_agent</code> with a real contact:</li>
+        </ol>
+        <pre class="snippet">from edgar_geo_revenue import set_user_agent, fetch_geo_revenue
+
+set_user_agent("YourName your@email.example")
+rows = fetch_geo_revenue("AAPL")
+# Inspect fiscal_year, labels, amounts / percentages</pre>
+      </article>
+
+      <article class="recipe">
+        <h3>“What macro prints this week for a country I care about?”</h3>
+        <ol>
+          <li>Go to <a href="https://metricshour.com/calendar">/calendar</a> and filter by country or event type.</li>
+          <li>Open the matching <a href="https://metricshour.com/countries/">country page</a> for the indicator backdrop.</li>
+        </ol>
+      </article>
+
+      <article class="recipe">
+        <h3>“I need a backtester — where do I start without boiling the ocean?”</h3>
+        <ol>
+          <li>Open <a href="https://metricshour.github.io/awesome-quant/">awesome-quant</a> → Trading &amp; Backtesting.</li>
+          <li>Filter to your language.</li>
+          <li>Shortlist 2–3 projects; check last update, cost model docs, and whether walk-forward is first-class.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section id="lists">
+      <h2>More curated lists</h2>
+      <p class="section-intro">Sibling awesome-* repos under the MetricsHour org — narrower than awesome-quant, useful when you already know the domain.</p>
+      <div class="cols">
+        <div class="panel">
+          <h3>Filings &amp; data APIs</h3>
+          <ul>
+            <li><a href="https://github.com/Metricshour/awesome-sec-filings">awesome-sec-filings</a> — SEC filing tools and references</li>
+            <li><a href="https://github.com/Metricshour/awesome-financial-data-apis">awesome-financial-data-apis</a> — market / fundamentals APIs</li>
+          </ul>
         </div>
-        <div class="card-link">View Repository &rarr;</div>
-      </a>
-    </div>
+        <div class="panel">
+          <h3>Systematic trading</h3>
+          <ul>
+            <li><a href="https://github.com/Metricshour/awesome-systematic-trading-pwb">awesome-systematic-trading-pwb</a></li>
+            <li><a href="https://github.com/Metricshour/awesome-systematic-trading-wangzhe">awesome-systematic-trading-wangzhe</a></li>
+            <li><a href="https://github.com/Metricshour/awesome-fintech-7kfpun">awesome-fintech-7kfpun</a> · <a href="https://github.com/Metricshour/awesome-fintech-moov">awesome-fintech-moov</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="elsewhere">
+      <h2>Elsewhere</h2>
+      <ul class="res-list">
+        <li>
+          <div class="res-name"><a href="https://x.com/metricshourcom">X · @metricshourcom</a></div>
+          <div class="res-desc">Short market and product updates.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://www.linkedin.com/company/metricshour">LinkedIn</a></div>
+          <div class="res-desc">Company page for longer notes.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://www.kaggle.com/metricshour">Kaggle</a> · <a href="https://huggingface.co/Metricshour">Hugging Face</a></div>
+          <div class="res-desc">Public dataset mirrors when you want bulk downloads in those ecosystems.</div>
+        </li>
+        <li>
+          <div class="res-name"><a href="https://t.me/metricshour">Telegram</a> · <a href="https://www.reddit.com/r/metricshour">Reddit</a></div>
+          <div class="res-desc">Community channels.</div>
+        </li>
+      </ul>
+    </section>
 
     <footer>
-      <p>Powered by <a href="https://metricshour.com/" class="visit-main">MetricsHour.com</a> &middot; &copy; 2026 MetricsHour. All rights reserved.</p>
+      <div class="row">
+        <a href="https://metricshour.com/">metricshour.com</a>
+        <a href="https://github.com/Metricshour">GitHub</a>
+        <a href="https://metricshour.github.io/awesome-quant/">awesome-quant</a>
+        <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue</a>
+      </div>
+      <p>© 2026 MetricsHour. awesome-quant catalogue maintained by Wilson Freitas; MetricsHour hosts this mirror and the org gateway.</p>
     </footer>
   </div>
 </body>
