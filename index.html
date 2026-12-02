@@ -451,7 +451,7 @@
           <ol class="steps">
             <li>Read the <a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue docs</a></li>
             <li>Browse the live hub on <a href="https://metricshour.com/research/datasets/geo-revenue/">metricshour.com</a></li>
-            <li>Optional: install from <a href="https://github.com/Metricshour/edgar-geo-revenue">GitHub</a> and call <code class="inline-code">fetch_geo_revenue</code></li>
+            <li>Optional: install from <a href="https://github.com/Metricshour/edgar-geo-revenue">GitHub</a>, <a href="https://www.npmjs.com/package/edgar-geo-revenue">npm</a>, or <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker</a>, then call <code class="inline-code">fetch_geo_revenue</code></li>
           </ol>
         </article>
         <article class="path">
@@ -501,8 +501,11 @@
           <div class="res-name"><a href="https://metricshour.github.io/edgar-geo-revenue/">edgar-geo-revenue</a> <span class="tag">Python · MIT</span></div>
           <div class="res-desc">
             Extract geographic and segment revenue from SEC 10-K disclosures.
-            Docs, examples, and the library live under
-            <a href="https://github.com/Metricshour/edgar-geo-revenue">Metricshour/edgar-geo-revenue</a>.
+            Docs and the library live under
+            <a href="https://github.com/Metricshour/edgar-geo-revenue">Metricshour/edgar-geo-revenue</a>;
+            also on <a href="https://www.npmjs.com/package/edgar-geo-revenue">npm</a>
+            and <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker Hub</a>
+            (<code class="inline-code">metricshur/edgar-geo-revenue</code>).
           </div>
         </li>
         <li>
@@ -600,7 +603,10 @@
 
       <article class="recipe">
         <h3>Apple’s disclosed geographic mix (latest 10-K)</h3>
-        <p>Use the research hub first; drop to the library when you want it in a script.</p>
+        <p>Use the research hub first; drop to the library when you want it in a script
+          (<a href="https://metricshour.github.io/edgar-geo-revenue/">docs</a>,
+          <a href="https://www.npmjs.com/package/edgar-geo-revenue">npm</a>,
+          or <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker</a>).</p>
         <ol>
           <li>Open <a href="https://metricshour.com/research/datasets/geo-revenue/">geo-revenue hub</a> and find AAPL.</li>
           <li>Or in Python, after <code class="inline-code">set_user_agent</code> with a real contact:</li>
@@ -663,9 +669,6 @@ rows = fetch_geo_revenue("AAPL")
         </li>
         <li>
           <div class="res-name"><a href="https://www.kaggle.com/metricshour">Kaggle</a> · <a href="https://huggingface.co/Metricshour">Hugging Face</a></div>
-        </li>
-        <li>
-          <div class="res-name"><a href="https://www.npmjs.com/package/edgar-geo-revenue">npm · edgar-geo-revenue</a> · <a href="https://hub.docker.com/r/metricshur/edgar-geo-revenue">Docker · metricshur/edgar-geo-revenue</a></div>
         </li>
         <li>
           <div class="res-name"><a href="https://www.reddit.com/r/metricshour">Reddit</a></div>
